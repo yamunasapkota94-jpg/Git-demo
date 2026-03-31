@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:insert="Header.html"></div>
+<table id="DoTable">
+
+<thead>
+<tr>
+<td>Name</td>
+<td>Gender</td>
+<td>DOB</td>
+<td>Specialization</td>
+<td>Action</td>
+</tr>
+</thead>
+<tbody>
+<tr th:each="dor:${drlist}">
+<td>[[${dor.name}]]</td>
+<td>[[${dor.gender}]]</td>
+<td>[[${dor.dob}]]</td>
+<td>[[${dor.specialization?.type}]]</td>
+<td>
+<a th:href="@{'/edit/'+${dor.id}}"> <input type="submit" value="Edit"></a>    
+<a th:href="@{'/delete/'+${dor.id}}"><input type="submit" value="Delete"></a>
+</td>
+
+
+
+</tbody>
+
+
+
+
+
+
+
+
+
+
+
+</table>
+<script type="text/javascript">$(document).ready( function () {
+    $('#DoTable').DataTable();
+} );</script>
+</body>
+</html>

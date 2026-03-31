@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:insert="Header.html"></div>
+<div class="container-fluid">
+<div class="card">
+<div class="card-header bg-primary text-center text-white" >
+<h1>Doctor Form</h1>
+
+</div>
+<div class="card-body">
+<form action="/update" method="post" th:object="${Dmodel}">
+<div class=row-m2>
+<div class=col-4>Name</div>
+<div class=col-6>
+<input type="text" th:field="*{name}" class="form-control">
+</div>
+</div>
+
+
+<div class=row-m2>
+<div class=col-4>Gender</div>
+<div class=col-6>
+<input type="radio" th:field="*{gender}"  value="male">Male
+<input type="radio" th:field="*{gender}"  value="female" >FeMale
+</div>
+</div>
+
+
+<div class=row-m2>
+<div class=col-4>DOB</div>
+<div class=col-6>
+<input type="date" th:field="*{dob}" class="form-control">
+</div>
+</div>
+
+<div class=row-m2>
+<div class=col-4>Specialization</div>
+<div class=col-6>
+<select th:field="*{specialization}">
+
+
+
+<option th:each="spe: ${spelist}" th:value="${spe.id}">[[${spe.type}]]</option>
+        
+        
+
+
+
+
+
+</select>
+
+</div>
+</div>
+
+<div class=row-m2>
+<div class=col-4>Select</div>
+<div class=col-6>
+<input type="submit" value="select" class="form-control">
+</div>
+</div>
+<input type="hidden" th:field="*{id}">
+</form>
+
+
+<div class="card-footer bg-primary text-center text-white" >
+<h4>@Copyright 2020</h4>
+
+</div>
+</div>
+</div>
+
+
+</div>
+</body>
+</html>

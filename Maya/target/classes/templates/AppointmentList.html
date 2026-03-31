@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:insert="Header.html"></div>
+<table id="ApTable">
+<thead>
+<tr>
+<td>Patient</td>
+<td>Data</td>
+<td>Action</td>
+</tr>
+</thead>
+<tbody>
+<tr th:each="Ap:${Alist}">
+<td>[[${Ap.patient?.note}]]</td>
+<td>[[${Ap.data}]]</td>
+<td>
+<a th:href="@{'/edit/'+${Ap.id}}"> <input type="submit" value="Edit"></a>    
+<a th:href="@{'/delete/'+${Ap.id}}"><input type="submit" value="Delete"></a>
+</td>
+
+
+
+</tbody>
+
+
+
+
+
+
+
+
+
+
+
+</table>
+<script type="text/javascript">$(document).ready( function () {
+    $('#ApTable').DataTable();
+} );</script>
+</body>
+</html>

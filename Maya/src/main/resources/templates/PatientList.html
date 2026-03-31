@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:insert="Header.html"></div>
+<table id ="PiTable">
+<thead>
+<tr>
+<td>Doctor</td>
+<td>Note </td>
+<td>Code</td>
+<td>Action</td>
+</tr>
+</thead>
+<tbody>
+<tr th:each="Pt:${Plist}">
+<td>[[${Pt.doctor?.name}]]</td>
+<td>[[${Pt.note}]]</td>
+<td>[[${Pt.code}]]</td>
+<td>
+<a th:href="@{'/patient/edit/'+${Pt.id}}"> <input type="submit" value="Edit"></a>    
+<a th:href="@{'/patient/delete/'+${Pt.id}}"> <input type="submit" value="Delete"></a>
+</td>
+
+</tbody>
+
+</table>
+
+<script type="text/javascript">$(document).ready( function () {
+    $('#PiTable').DataTable();
+} );</script>
+</body>
+</html>

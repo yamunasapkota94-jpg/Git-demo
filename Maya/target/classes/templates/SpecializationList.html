@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:insert="Header.html"></div>
+<table id="SpzTable">
+<thead>
+<tr>
+<td>Type</td>
+<td>Design</td>
+<td>Action</td>
+</tr>
+</thead>
+<tbody>
+<tr th:each="spe:${spelist}">
+<td>[[${spe.type}]]</td>
+<td>[[${spe.design}]]</td>
+<td>
+<a th:href="@{'/edit/specialization/'+${spe.id}}"> <input type="submit" value="Edit"></a>    
+<a th:href="@{'/delete/specialization/'+${spe.id}}"><input type="submit" value="Delete"></a>
+</td>
+
+
+
+</tbody>
+
+
+
+
+
+
+
+
+
+
+
+</table>
+<script type="text/javascript">$(document).ready( function () {
+    $('#SpzTable').DataTable();
+} );</script>
+</body>
+</html>

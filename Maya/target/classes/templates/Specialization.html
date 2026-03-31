@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:insert="Header.html"></div>
+<div class="container-fluid">
+<div class="card">
+<div class="card-header bg-primary text-center text-white" >
+<h1>Specialization Form</h1>
+
+</div>
+<div class="card-body">
+<form action="/Specialization" method="post">
+
+
+
+<div class=row-m2>
+<div class=col-4>Type</div>
+<div class=col-6>
+<input type="text" name="type"   class="form-control">
+
+</div>
+</div>
+
+
+<div class=row-m2>
+<div class=col-4>Design</div>
+<div class=col-6>
+<input type="text" name="design" class="form-control">
+</div>
+</div>
+
+
+
+<div class=row-m2>
+<div class=col-4>Add</div>
+<div class=col-6>
+<input type="submit" value="Join" class="form-control">
+</div>
+</div>
+</form>
+
+
+<div class="card-footer bg-warning text-center text-white" >
+<h4>@Copyright 2020</h4>
+
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>
